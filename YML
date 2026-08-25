@@ -1,0 +1,52 @@
+name: Verificación y Automatización DevOps
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  devops-automation:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 📥 Descargar código del repositorio
+      uses: actions/checkout@v3
+    
+    - name: ✅ Verificar que los archivos del proyecto existen
+      run: |
+        echo "Verificando archivos del proyecto..."
+        ls -la
+        if [ -f "index.html" ]; then
+          echo "✓ index.html encontrado"
+        else
+          echo "✗ index.html no encontrado"
+          exit 1
+        fi
+    
+    - name: 📋 Listar archivos del proyecto
+      run: |
+        echo "================================"
+        echo "Archivos del Proyecto DevOps"
+        echo "================================"
+        ls -lah
+        echo ""
+        echo "Contenido de la carpeta .github/workflows:"
+        ls -lah .github/workflows/
+    
+    - name: 🎉 Mensaje de éxito
+      run: |
+        echo ""
+        echo "╔════════════════════════════════════════╗"
+        echo "║  ✓ AUTOMATIZACIÓN EJECUTADA CON ÉXITO  ║"
+        echo "╚════════════════════════════════════════╝"
+        echo ""
+        echo "El workflow de GitHub Actions se ejecutó correctamente."
+        echo "El proceso de CI/CD está funcionando como se esperaba."
+        echo ""
+        echo "Etapas completadas:"
+        echo "  ✓ Descarga del código"
+        echo "  ✓ Verificación de archivos"
+        echo "  ✓ Listado de proyecto"
+        echo "  ✓ Automatización funcional"
