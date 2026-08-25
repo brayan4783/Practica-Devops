@@ -71,6 +71,6 @@ Este repositorio contiene:
 
 ---
 
-**Autor**: Brayan  
+**Autor**: Esteban Cornelio de la Rosa Rosario 3-24-6563 
 **Fecha**: 2026  
 **Objetivo**: Demostrar el concepto de automatización en DevOps usando GitHub Actions.
